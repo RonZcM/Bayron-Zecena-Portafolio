@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { projects } from './projectsData';
 import { certifications } from './certificationsData';
 import './App.css'; 
 
 import profileImg from './assets/Profile.png';
-import photoBanner from './assets/Photo-banner.png';
+import photoBanner from './assets/Photo-banner.webp';
 import cvFile from './assets/CV Bayron Zecena.pdf';
 import itsiLogo from './assets/itsi-logo.png';
 import unicaesLogo from './assets/UNICAES-logo.png';
@@ -18,15 +18,73 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/pagination';
+import 'swiper/css/navigation';
 import 'swiper/css/zoom';
 
 // import required modules
-import { Pagination, Zoom, Autoplay } from 'swiper/modules';
+import { Pagination, Navigation, Zoom, Autoplay } from 'swiper/modules';
 
 function App() {
   const [filter, setFilter] = useState('Todos');
   const [theme, setTheme] = useState('dark');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [modalSlideIndex, setModalSlideIndex] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isModalZoomed, setIsModalZoomed] = useState(false);
+  const [isFullscreenZoomed, setIsFullscreenZoomed] = useState(false);
+
+  const openProjectModal = (project) => {
+    setModalSlideIndex(0);
+    setIsModalZoomed(false);
+    setIsFullscreen(false);
+    setIsFullscreenZoomed(false);
+    setSelectedProject(project);
+  };
+
+  const closeProjectModal = () => {
+    setIsFullscreen(false);
+    setIsModalZoomed(false);
+    setIsFullscreenZoomed(false);
+    setSelectedProject(null);
+  };
+
+  const handleZoomChange = (swiper, scale, setZoomed) => {
+    const zoomed = scale > 1;
+    setZoomed(zoomed);
+    swiper.allowSlideNext = !zoomed;
+    swiper.allowSlidePrev = !zoomed;
+    if (swiper.autoplay) {
+      if (zoomed) {
+        swiper.autoplay.stop();
+      } else {
+        swiper.autoplay.start();
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (isFullscreen) {
+          setIsFullscreen(false);
+          setIsFullscreenZoomed(false);
+        } else {
+          closeProjectModal();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedProject, isFullscreen]);
 
   // Toggle theme function
   const toggleTheme = () => {
@@ -101,14 +159,18 @@ function App() {
           </p>
           
           <div className="skills-container">
+            <span className="skill-tag">C# & .NET</span>
             <span className="skill-tag">Java & SpringBoot</span>
             <span className="skill-tag">PHP & Laravel</span>
             <span className="skill-tag">Python</span>
             <span className="skill-tag">MySQL</span>
+            <span className="skill-tag">SQL Server</span>
             <span className="skill-tag">MongoDB</span>
             <span className="skill-tag">React</span>
             <span className="skill-tag">Bootstrap</span>
             <span className="skill-tag">Tailwind</span>
+            <span className="skill-tag">Docker</span>
+            <span className="skill-tag">Git & GitHub</span>
             <span className="skill-tag">Android Studio</span>
             <span className="skill-tag">Jmeter</span>
             <span className="skill-tag">Postman</span>
@@ -161,6 +223,14 @@ function App() {
             <div className="education-column">
               <h3 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', color: 'var(--text-main)' }}>Reconocimientos y Distinciones</h3>
               
+              <div className="edu-card" style={{justifyContent: 'space-between'}}>
+                <div className="edu-info">
+                  <h4>Graduado con Honores — Mayor CUM</h4>
+                  <p className="edu-institution">ITCA-FEPADE</p>
+                  <span className="edu-date">2026</span>
+                </div>
+              </div>
+
               <div className="edu-card" style={{justifyContent: 'space-between', flexWrap: 'wrap'}}>
                 <div className="edu-info">
                   <h4>Primer Lugar en Competencia SKILLS ITCA</h4>
@@ -217,7 +287,7 @@ function App() {
               <div 
                 className="work-card" 
                 key={project.id} 
-                onClick={() => setSelectedProject(project)} 
+                onClick={() => openProjectModal(project)} 
                 style={{cursor: 'pointer'}}
               >
                 {/* Carrusel de Imágenes */}
@@ -228,7 +298,7 @@ function App() {
                 >
                   {project.images.map((imgUrl, index) => (
                     <SwiperSlide key={index}>
-                      <img src={imgUrl} alt={`${project.title} - imagen ${index + 1}`} className="work-img" />
+                      <img src={imgUrl} alt={`${project.title} - imagen ${index + 1}`} className="work-img" loading="lazy" />
                     </SwiperSlide>
                   ))}
                 </Swiper>
@@ -264,6 +334,7 @@ function App() {
                     src={`${cert.pdf}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`} 
                     title={cert.title}
                     className="cert-pdf-iframe"
+                    loading="lazy"
                   ></iframe>
                 </div>
                 <div className="cert-card-content">
@@ -319,27 +390,59 @@ function App() {
               </div>
             </a>
           </div>
+
+          <div className="contact-social-links">
+            <a href="https://github.com/RonZcM" target="_blank" rel="noopener noreferrer" className="contact-social-pill">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/ronaldo-zece%C3%B1a-57514a391/" target="_blank" rel="noopener noreferrer" className="contact-social-pill">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+              </svg>
+              LinkedIn
+            </a>
+          </div>
         </section>
 
       </main>
 
       {/* Modal de Detalle de Proyecto */}
       {selectedProject && (
-        <div className="modal-overlay" onClick={() => setSelectedProject(null)}>
+        <div className="modal-overlay" onClick={closeProjectModal}>
           <div className="modal-content-large" onClick={e => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelectedProject(null)}>×</button>
+            <button className="modal-close" onClick={closeProjectModal} aria-label="Cerrar detalle">×</button>
             
             <div className="modal-split">
               {/* Lado Izquierdo: Carrusel */}
               <div className="modal-left">
+                <button
+                  type="button"
+                  className="modal-fullscreen-btn"
+                  onClick={() => setIsFullscreen(true)}
+                  title="Ver captura en pantalla completa"
+                  aria-label="Ver captura en pantalla completa"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path fillRule="evenodd" d="M5.828 10.172a.5.5 0 0 0-.707 0l-4.096 4.096V11.5a.5.5 0 0 0-1 0v3.975a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 0-1H1.732l4.096-4.096a.5.5 0 0 0 0-.707m4.344-4.344a.5.5 0 0 0 .707 0l4.096-4.096V4.5a.5.5 0 1 0 1 0V.525a.5.5 0 0 0-.5-.5H11.5a.5.5 0 0 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 0 .707"/>
+                  </svg>
+                  <span>Pantalla completa</span>
+                </button>
+
                 <Swiper
+                  key={selectedProject.id}
                   pagination={{ dynamicBullets: true, clickable: true }}
-                  zoom={true}
+                  navigation={!isModalZoomed}
+                  zoom={{ maxRatio: 3, toggle: true }}
                   autoplay={{
                     delay: 3500,
                     disableOnInteraction: false,
                   }}
-                  modules={[Pagination, Zoom, Autoplay]}
+                  onSlideChange={(swiper) => setModalSlideIndex(swiper.activeIndex)}
+                  onZoomChange={(swiper, scale) => handleZoomChange(swiper, scale, setIsModalZoomed)}
+                  modules={[Pagination, Navigation, Zoom, Autoplay]}
                   className="modal-swiper-large"
                 >
                   {selectedProject.images.map((imgUrl, index) => (
@@ -406,6 +509,64 @@ function App() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Visor de Captura en Pantalla Completa */}
+      {isFullscreen && selectedProject && (
+        <div
+          className="fullscreen-lightbox"
+          onClick={() => {
+            setIsFullscreen(false);
+            setIsFullscreenZoomed(false);
+          }}
+        >
+          <div className="fullscreen-topbar" onClick={e => e.stopPropagation()}>
+            <div className="fullscreen-info">
+              <strong>{selectedProject.title}</strong>
+              <span>
+                {modalSlideIndex + 1} / {selectedProject.images.length}
+                {isFullscreenZoomed ? ' · Zoom activo (doble clic para salir)' : ' · Doble clic o pellizca para zoom'}
+              </span>
+            </div>
+            <button
+              type="button"
+              className="fullscreen-close"
+              onClick={() => {
+                setIsFullscreen(false);
+                setIsFullscreenZoomed(false);
+              }}
+              aria-label="Cerrar pantalla completa"
+            >
+              ×
+            </button>
+          </div>
+
+          <div className="fullscreen-stage" onClick={e => e.stopPropagation()}>
+            <Swiper
+              key={`fs-${selectedProject.id}`}
+              initialSlide={modalSlideIndex}
+              navigation={!isFullscreenZoomed}
+              pagination={{ dynamicBullets: true, clickable: true }}
+              zoom={{ maxRatio: 4, toggle: true }}
+              onSlideChange={(swiper) => setModalSlideIndex(swiper.activeIndex)}
+              onZoomChange={(swiper, scale) => handleZoomChange(swiper, scale, setIsFullscreenZoomed)}
+              modules={[Navigation, Pagination, Zoom]}
+              className="fullscreen-swiper"
+            >
+              {selectedProject.images.map((imgUrl, index) => (
+                <SwiperSlide key={index}>
+                  <div className="swiper-zoom-container">
+                    <img
+                      src={imgUrl}
+                      alt={`${selectedProject.title} - captura ${index + 1}`}
+                      className="fullscreen-img"
+                    />
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
           </div>
         </div>
       )}

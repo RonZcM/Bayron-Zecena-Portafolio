@@ -4,31 +4,24 @@ const path = require('path');
 const baseData = [
   {
     id: 1,
-    title: "Babel ITCA",
-    context: "Proyecto académico enfocado en el diseño e implementación de un sistema web para la administración y gestión de proyectos de la biblioteca en ITCA.",
-    focus: "Desarrollo de la lógica de negocio y estructuración del sistema.",
-    description: "Un sistema web robusto diseñado para transformar la administración y gestión de proyectos dentro de la biblioteca institucional de ITCA. Permite la catalogación detallada, el seguimiento de estado de los recursos y la gestión de préstamos de recursos bibliográficos. Desarrollado con SpringBoot, asegura alta disponibilidad y un backend escalable para toda la comunidad estudiantil.",
-    links: [
-      { "title": "Ver en GitHub", "url": "https://github.com/RonZcM/Babel-ITCA" },
-      { "title": "Ver Presentación", "url": "/projects/documentacion/BABEL-ITCA-presentacion.pptx" },
-      { "title": "Ver Documentación", "url": "/projects/documentacion/DocumentoBABEL-ITCA.docx" }
-    ],
-    categories: ["SpringBoot", "Java", "Backend", "Bootstrap"],
-    logo: "/projects/logos/BABEL_LOGO2.png",
-    folder: "babel-itca"
+    title: "Sistema de Evaluación de Ferias Tecnológicas - ITCA-FEPADE",
+    context: "Plataforma web PWA en PHP 8, MySQL y Tailwind CSS para digitalizar y automatizar la evaluación de proyectos estudiantiles en ferias tecnológicas de ITCA-FEPADE.",
+    focus: "Arquitectura MVC propia en PHP 8, control de concurrencia transaccional, Modo PvP, podio 3D en tiempo real y despliegue en Docker.",
+    description: "Plataforma web integral (PWA / Mobile-First) desarrollada bajo arquitectura MVC en PHP 8 puro y MySQL/MariaDB para digitalizar el ciclo completo de evaluación de proyectos estudiantiles en ferias tecnológicas institucionales. Elimina el uso de papeletas físicas mediante balanceo equitativo por cupo dinámico con transacciones atómicas (FOR UPDATE), heartbeat y auto-recuperación móvil. Incluye una ronda final competitiva opcional (Modo PvP Top 5), dashboard y podio 3D sincronizados en tiempo real, importación masiva desde Excel (.xlsx/.csv), generación y envío automático de reportes PDF/ZIP oficiales por SMTP, apartado público de resultados y centro de respaldos SQL nativos.",
+    links: [],
+    categories: ["PHP", "MySQL", "Tailwind", "JavaScript", "Full-Stack", "Docker"],
+    logo: "/projects/sistema-ferias/itca_icon.png",
+    folder: "sistema-ferias"
   },
   {
     id: 2,
-    title: "GIV-PESADOS",
-    context: "Sistema de Gestión de Inventario y Venta diseñado específicamente para una tienda de repuestos de vehículos pesados.",
-    focus: "Desarrollo de arquitectura de escritorio, resolución de problemas de rendimiento y migración a la nube.",
-    description: "Solución de escritorio robusta orientada a la gestión eficiente de inventarios y procesos de venta en el sector de repuestos para vehículos pesados. El sistema permite controlar el stock con precisión, automatizar el flujo de caja diario y administrar el catálogo de refacciones de alto tonelaje. Desarrollado con una arquitectura sólida y conectado a servicios en la nube de Google Cloud, garantiza la disponibilidad segura de la información y agiliza las ventas del negocio.",
-    links: [
-      { "title": "Ver en GitHub", "url": "https://github.com/RonZcM/GIV-PESADOS" }
-    ],
-    categories: ["Java", "MySQL", "Desktop", "Google Cloud"],
-    logo: "/projects/logos/GIV-PESADOS.png",
-    folder: "giv-pesados"
+    title: "Sistema de Control Agrícola - CAPOSA",
+    context: "Desarrollo de una plataforma integral para digitalizar la gestión de inventarios y producción del vivero de CAPOSA.",
+    focus: "Arquitectura MVC, API REST en Java (Spring Boot) y panel interactivo con React.",
+    description: "Plataforma integral bajo arquitectura MVC que digitalizó por completo la gestión de inventarios y producción del vivero. El sistema erradicó la dependencia de hojas de cálculo, logrando automatizar el cálculo de consumo de insumos (sustrato) y reducir la carga operativa. Incluye una API REST de alto rendimiento en Java (Spring Boot), una base de datos relacional centralizada (SQLite) para asegurar la trazabilidad del ciclo de vida de cada planta, y un panel interactivo responsivo en React para la supervisión gerencial y auditorías de campo en tiempo real.",
+    links: [],
+    categories: ["React", "SpringBoot", "Java", "Full-Stack"],
+    folder: "caposa"
   },
   {
     id: 3,
@@ -43,6 +36,34 @@ const baseData = [
   },
   {
     id: 4,
+    title: "GIV-PESADOS",
+    context: "Sistema de Gestión de Inventario y Venta diseñado específicamente para una tienda de repuestos de vehículos pesados.",
+    focus: "Desarrollo de arquitectura de escritorio, resolución de problemas de rendimiento y migración a la nube.",
+    description: "Solución de escritorio robusta orientada a la gestión eficiente de inventarios y procesos de venta en el sector de repuestos para vehículos pesados. El sistema permite controlar el stock con precisión, automatizar el flujo de caja diario y administrar el catálogo de refacciones de alto tonelaje. Desarrollado con una arquitectura sólida y conectado a servicios en la nube de Google Cloud, garantiza la disponibilidad segura de la información y agiliza las ventas del negocio.",
+    links: [
+      { "title": "Ver en GitHub", "url": "https://github.com/RonZcM/GIV-PESADOS" }
+    ],
+    categories: ["Java", "MySQL", "Desktop", "Google Cloud"],
+    logo: "/projects/logos/GIV-PESADOS.png",
+    folder: "giv-pesados"
+  },
+  {
+    id: 5,
+    title: "Babel ITCA",
+    context: "Proyecto académico enfocado en el diseño e implementación de un sistema web para la administración y gestión de proyectos de la biblioteca en ITCA.",
+    focus: "Desarrollo de la lógica de negocio y estructuración del sistema.",
+    description: "Un sistema web robusto diseñado para transformar la administración y gestión de proyectos dentro de la biblioteca institucional de ITCA. Permite la catalogación detallada, el seguimiento de estado de los recursos y la gestión de préstamos de recursos bibliográficos. Desarrollado con SpringBoot, asegura alta disponibilidad y un backend escalable para toda la comunidad estudiantil.",
+    links: [
+      { "title": "Ver en GitHub", "url": "https://github.com/RonZcM/Babel-ITCA" },
+      { "title": "Ver Presentación", "url": "/projects/documentacion/BABEL-ITCA-presentacion.pptx" },
+      { "title": "Ver Documentación", "url": "/projects/documentacion/DocumentoBABEL-ITCA.docx" }
+    ],
+    categories: ["SpringBoot", "Java", "Backend", "Bootstrap"],
+    logo: "/projects/logos/BABEL_LOGO2.png",
+    folder: "babel-itca"
+  },
+  {
+    id: 6,
     title: "Meditech!",
     context: "Proyecto académico web enfocado en la gestión integral y administración de clínicas médicas.",
     focus: "Desarrollo de backend robusto y estructuración de base de datos relacional.",
@@ -56,21 +77,7 @@ const baseData = [
     folder: "meditech"
   },
   {
-    id: 5,
-    title: "JurassicSwim",
-    context: "Proyecto de escritorio creado para la administración operativa de un parque acuático (entradas y combos).",
-    focus: "Desarrollo de interfaz de escritorio e integración fluida con la base de datos.",
-    description: "Solución de escritorio especializada para la gestión operativa y comercial de un parque acuático. El software facilita la venta rápida de entradas, la creación de combos de servicios y la gestión de flujo de caja diario. Destaca por una interfaz intuitiva pensada para agilizar el proceso de atención al cliente en taquilla y una integración estable con bases de datos relacionales para la generación de reportes operativos.",
-    links: [
-      { "title": "Ver en GitHub", "url": "https://github.com/RonZcM/JurassicSwim" },
-      { "title": "Documento Proyecto", "url": "/projects/documentacion/Proyecto-Jurassic.docx" }
-    ],
-    categories: ["C#", "MySQL", "Desktop"],
-    logo: "/projects/logos/JurassicSwim.png",
-    folder: "jurassicswim"
-  },
-  {
-    id: 6,
+    id: 7,
     title: "Hirelance",
     context: "Bolsa de trabajo moderna multiplataforma para conectar a estudiantes con contratistas.",
     focus: "Desarrollo de arquitectura dual: entorno web para gestión y app móvil nativa.",
@@ -86,7 +93,21 @@ const baseData = [
     folder: "hirelance"
   },
   {
-    id: 7,
+    id: 8,
+    title: "JurassicSwim",
+    context: "Proyecto de escritorio creado para la administración operativa de un parque acuático (entradas y combos).",
+    focus: "Desarrollo de interfaz de escritorio e integración fluida con la base de datos.",
+    description: "Solución de escritorio especializada para la gestión operativa y comercial de un parque acuático. El software facilita la venta rápida de entradas, la creación de combos de servicios y la gestión de flujo de caja diario. Destaca por una interfaz intuitiva pensada para agilizar el proceso de atención al cliente en taquilla y una integración estable con bases de datos relacionales para la generación de reportes operativos.",
+    links: [
+      { "title": "Ver en GitHub", "url": "https://github.com/RonZcM/JurassicSwim" },
+      { "title": "Documento Proyecto", "url": "/projects/documentacion/Proyecto-Jurassic.docx" }
+    ],
+    categories: ["C#", "MySQL", "Desktop"],
+    logo: "/projects/logos/JurassicSwim.png",
+    folder: "jurassicswim"
+  },
+  {
+    id: 9,
     title: "CASTOR",
     context: "Plataforma inclusiva de bolsa de trabajo (1er lugar en Feria de Emprendimiento ITCA FEPADE 2024).",
     focus: "Prototipado visual (mockups) y diseño de interfaz front-end centrado en la experiencia de usuario.",
@@ -100,7 +121,7 @@ const baseData = [
     folder: "castor"
   },
   {
-    id: 8,
+    id: 10,
     title: "Portafolio - Cueva del Texto",
     context: "Proyecto académico web enfocado en la estructuración, presentación y consulta interactiva de actividades del curso de Técnicas de Redacción.",
     focus: "Desarrollo de interfaz de usuario (frontend) premium, interactividad nativa y diseño responsivo adaptativo.",
@@ -112,16 +133,6 @@ const baseData = [
     categories: ["HTML/CSS", "JavaScript", "Frontend"],
     logo: "/projects/logos/cueva-logo.png",
     folder: "cueva-del-texto"
-  },
-  {
-    id: 9,
-    title: "Sistema de Control Agrícola - CAPOSA",
-    context: "Desarrollo de una plataforma integral para digitalizar la gestión de inventarios y producción del vivero de CAPOSA.",
-    focus: "Arquitectura MVC, API REST en Java (Spring Boot) y panel interactivo con React.",
-    description: "Plataforma integral bajo arquitectura MVC que digitalizó por completo la gestión de inventarios y producción del vivero. El sistema erradicó la dependencia de hojas de cálculo, logrando automatizar el cálculo de consumo de insumos (sustrato) y reducir la carga operativa. Incluye una API REST de alto rendimiento en Java (Spring Boot), una base de datos relacional centralizada (SQLite) para asegurar la trazabilidad del ciclo de vida de cada planta, y un panel interactivo responsivo en React para la supervisión gerencial y auditorías de campo en tiempo real.",
-    links: [],
-    categories: ["React", "SpringBoot", "Java", "Full-Stack"],
-    folder: "caposa"
   }
 ];
 
@@ -133,7 +144,8 @@ baseData.forEach(p => {
   if (fs.existsSync(dirPath)) {
     files = fs.readdirSync(dirPath).filter(file => {
       const ext = path.extname(file).toLowerCase();
-      return ['.png', '.jpg', '.jpeg', '.gif', '.webp'].includes(ext);
+      const relPath = `/projects/${p.folder}/${file}`;
+      return ['.png', '.jpg', '.jpeg', '.gif', '.webp'].includes(ext) && relPath !== p.logo;
     });
     // Sort files naturally
     files.sort((a, b) => {
